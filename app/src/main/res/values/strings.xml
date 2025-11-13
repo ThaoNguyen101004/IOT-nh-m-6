@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">MyRobotApp</string>
+
+    <string name="bluetooth_button_desc">Bluetooth</string>
+    <string name="settings_button_desc">Settings</string>
+    <string name="delete_button_desc">Delete</string>
+    <string name="stop_button_desc">Stop</string>
+    <string name="info_button_desc">Info</string>
+    <string name="location_button_desc">Location</string>
+    <string name="calibrate_button_desc">Calibrate</string>
+    <string name="forward_button_desc">Forward</string>
+    <string name="left_button_desc">Left</string>
+    <string name="right_button_desc">Right</string>
+    <string name="backward_button_desc">Backward</string>
+    <string name="music_button_desc">Music</string>
+
+    <string name="message_label">Message:</string>
+    <string name="delta_label">Delta of Left and Right</string>
+    <string name="speed_label">Speed</string>
+    <string name="auto_mode_label">Chế độ Tự hành</string>
+    <string name="location_name_hint">Tên vị trí (vd: Bàn 1)</string>
+    <string name="mark_location_button">Đánh dấu</string>
+    <string name="select_location_label">Chọn vị trí:</string>
+</resources>
