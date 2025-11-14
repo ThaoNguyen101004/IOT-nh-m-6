@@ -20,10 +20,11 @@ import javax.inject.Singleton;
 @InstallIn(SingletonComponent.class)
 public class AppModule {
 
+    // SỬA LẠI: Provider cho Presenter không cần View
     @Provides
     @Singleton
     public MainContract.Presenter provideMainPresenter(BluetoothModel bluetoothModel, MapModel mapModel) {
-        return new MainPresenter(null, bluetoothModel, mapModel);
+        return new MainPresenter(bluetoothModel, mapModel);
     }
 
     @Provides

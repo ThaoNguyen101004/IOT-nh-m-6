@@ -22,14 +22,13 @@ public class MainPresenter implements MainContract.Presenter {
     private boolean isShowSeekBarGroup = false;
     private boolean isSettingCompass = false;
 
+    // SỬA LỖI: Bỏ View khỏi constructor
     @Inject
-    public MainPresenter(MainContract.View view, BluetoothModel bluetoothModel, MapModel mapModel) {
-        this.view = view;
+    public MainPresenter(BluetoothModel bluetoothModel, MapModel mapModel) {
         this.bluetoothModel = bluetoothModel;
         this.mapModel = mapModel;
     }
 
-    // THÊM PHƯƠNG THỨC NÀY
     @Override
     public void setView(MainContract.View view) {
         this.view = view;
@@ -107,17 +106,20 @@ public class MainPresenter implements MainContract.Presenter {
 
     @Override
     public void onDataReceived(RobotModel robotModel) {
-        if (view == null) return;
-
-        view.updateData(robotModel);
-        view.setStatusButtonBT(bluetoothModel.isConnected());
+        if (mapModel != null) {
+            mapModel.updateRobotModel(robotModel);
+        }
+        if (view != null) {
+            view.updateData(robotModel);
+        }
 
         if (autoState == 0) return;
 
-        PointF currentPos = view.getMapViewCoordinates();
-        if (currentPos == null || autoTarget == null) return;
+        PointF currentPos = new PointF(mapModel.getRobotModel().getFloatX(), mapModel.getRobotModel().getFloatY());
 
-        float khoangCachPhiaTruoc = robotModel.getSonicValue() != null ? robotModel.getSonicValue().F : 0;
+        if (autoTarget == null) return;
+
+        float khoangCachPhiaTruoc = robotModel.getSonicValue() != null ? robotModel.getSonicValue().getFront() : 0;
         boolean coVatCan = (khoangCachPhiaTruoc < 20 && khoangCachPhiaTruoc > 0);
 
         if (coVatCan) {
@@ -185,6 +187,14 @@ public class MainPresenter implements MainContract.Presenter {
     public void resetMap() {
         if (mapModel != null) {
             mapModel.resetMap();
+            if (view != null) {
+                view.updateData(null); // Yêu cầu view vẽ lại trạng thái rỗng
+            }
         }
+    }
+
+    @Override
+    public MapModel getMapModel() {
+        return mapModel;
     }
 }

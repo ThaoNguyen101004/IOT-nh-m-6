@@ -1,7 +1,6 @@
-package com.b21dccn216.vaxrobot.App;
+package com.iotnhom6.myrobotapp.App;
 
 import android.app.Application;
-
 
 import dagger.hilt.android.HiltAndroidApp;
 

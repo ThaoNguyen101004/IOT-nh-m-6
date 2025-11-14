@@ -12,17 +12,13 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
-// SỬA LẠI IMPORT
 import com.iotnhom6.myrobotapp.Model.MapModel;
-import com.iotnhom6.myrobotapp.R;
+import com.iotnhom6.myrobotapp.Model.RobotModel;
 
 public class MapView extends View {
     private Paint paint;
-    private PaintType paintType = PaintType.NORMAL;
-    private MapModel mapModel;
+    private MapModel mapModel; // SỬA: Không khởi tạo ở đây
     private Bitmap car;
-    private float x = 0, y = 0, angle = 0;
-    private float alpha = 1;
 
     public MapView(Context context) {
         super(context);
@@ -39,55 +35,46 @@ public class MapView extends View {
         init(context);
     }
 
+    // THÊM: Hàm để nhận MapModel từ bên ngoài
+    public void setMapModel(MapModel mapModel) {
+        this.mapModel = mapModel;
+    }
+
     private void init(Context context) {
         paint = new Paint();
         paint.setAntiAlias(true);
-        mapModel = new MapModel(context);
-        car = BitmapFactory.decodeResource(getResources(), R.drawable.car);
+        // XÓA: mapModel = new MapModel(context);
+        car = BitmapFactory.decodeResource(getResources(), android.R.drawable.ic_menu_send);
         car = Bitmap.createScaledBitmap(car, 60, 60, true);
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        mapModel.draw(canvas, paint, paintType, x, y);
-        drawCar(canvas);
+        // SỬA: Kiểm tra mapModel trước khi vẽ
+        if (mapModel != null) {
+            mapModel.draw(canvas, paint); // Sửa lại hàm draw trong MapModel
+            drawCar(canvas);
+        }
     }
 
     private void drawCar(Canvas canvas) {
+        if (mapModel == null || mapModel.getRobotModel() == null) return;
+
+        RobotModel robot = mapModel.getRobotModel();
+        float x = robot.getFloatX() * MapModel.squareSize; // Chuyển từ index sang pixel
+        float y = robot.getFloatY() * MapModel.squareSize;
+        float angle = robot.getAngle();
+
         Matrix matrix = new Matrix();
-        matrix.postRotate(angle + 90, car.getWidth() / 2, car.getHeight() / 2);
-        matrix.postTranslate(x - car.getWidth() / 2, y - car.getHeight() / 2);
+        matrix.postRotate(angle + 90, (float) car.getWidth() / 2, (float) car.getHeight() / 2);
+        matrix.postTranslate(x - (float) car.getWidth() / 2, y - (float) car.getHeight() / 2);
         paint.setColor(0xFF000000);
         canvas.drawBitmap(car, matrix, paint);
     }
 
-    public void updateRobot(float dis, float angle) {
-        this.angle = angle;
-        float dis_m = dis * alpha;
-        x += (float) (dis_m * Math.cos(Math.toRadians(angle)));
-        y += (float) (dis_m * Math.sin(Math.toRadians(angle)));
-        mapModel.addPoint(x, y);
-        invalidate();
-    }
-
-    public void clearMap() {
-        x = 0;
-        y = 0;
-        mapModel.clear();
-        invalidate();
-    }
-
-    public void setPaintType(PaintType type) {
-        paintType = type;
-        invalidate();
-    }
-
-    public void setAlpha(float alpha) {
-        this.alpha = alpha;
-    }
-
-    public PointF getCurrentCoordinates() {
-        return new PointF(this.x, this.y);
-    }
+    // XÓA CÁC HÀM NÀY VÌ LOGIC ĐÃ CHUYỂN SANG PRESENTER
+    // public void updateRobot(float dis, float angle) { ... }
+    // public void clearMap() { ... }
+    // public PointF getCurrentCoordinates() { ... }
 }

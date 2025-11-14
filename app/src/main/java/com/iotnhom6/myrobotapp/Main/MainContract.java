@@ -2,6 +2,7 @@ package com.iotnhom6.myrobotapp.Main;
 
 import android.graphics.PointF;
 
+import com.iotnhom6.myrobotapp.Model.MapModel;
 import com.iotnhom6.myrobotapp.Model.RobotModel;
 
 public interface MainContract {
@@ -15,7 +16,7 @@ public interface MainContract {
     }
 
     interface Presenter {
-        void setView(View view); // THÊM VÀO
+        void setView(View view);
         void connectToBluetooth(String address);
         void disconnectBluetooth();
         void sendData(String data);
@@ -28,5 +29,8 @@ public interface MainContract {
         boolean isSettingCompass();
         void setSettingCompass(boolean isSetting);
         void resetMap();
+
+        // THÊM PHƯƠNG THỨC NÀY
+        MapModel getMapModel();
     }
 }
