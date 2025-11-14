@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black"
+    android:background="?attr/colorSurface"
     tools:context=".Main.MainActivity">
 
     <LinearLayout
@@ -13,6 +13,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
+        android:padding="4dp"
+        android:background="?attr/colorSurfaceContainerLowest"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -21,55 +23,43 @@
             android:id="@+id/imageButtonBT"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@android:drawable/ic_dialog_info"
             android:contentDescription="@string/bluetooth_button_desc"
-            android:backgroundTint="@android:color/white" />
+            app:srcCompat="@android:drawable/ic_dialog_info" />
 
         <ImageButton
             android:id="@+id/imageButtonSetting"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@android:drawable/ic_menu_manage"
             android:contentDescription="@string/settings_button_desc"
-            android:backgroundTint="@android:color/white" />
+            app:srcCompat="@android:drawable/ic_menu_manage" />
 
         <ImageButton
             android:id="@+id/imageButtonDelete"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@android:drawable/ic_menu_delete"
             android:contentDescription="@string/delete_button_desc"
-            android:backgroundTint="@android:color/white" />
+            app:srcCompat="@android:drawable/ic_menu_delete" />
 
         <ImageButton
             android:id="@+id/imageButtonStop"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@android:drawable/ic_media_pause"
             android:contentDescription="@string/stop_button_desc"
-            android:backgroundTint="@android:color/white" />
+            app:srcCompat="@android:drawable/ic_media_pause" />
 
         <ImageButton
             android:id="@+id/imageButtonInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@android:drawable/ic_menu_info_details"
             android:contentDescription="@string/info_button_desc"
-            android:backgroundTint="@android:color/white" />
+            app:srcCompat="@android:drawable/ic_menu_info_details" />
 
         <ImageButton
             android:id="@+id/imageButtonLocation"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@android:drawable/ic_dialog_map"
             android:contentDescription="@string/location_button_desc"
-            android:backgroundTint="@android:color/white" />
+            app:srcCompat="@android:drawable/ic_dialog_map" />
 
     </LinearLayout>
 
@@ -82,30 +72,33 @@
         app:layout_constraintTop_toBottomOf="@+id/linearLayout">
 
         <LinearLayout
-            android:layout_width="270dp"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <com.iotnhom6.myrobotapp.View.MapView
                 android:id="@+id/mapView"
                 android:layout_width="match_parent"
-                android:layout_height="300dp" />
+                android:layout_height="0dp"
+                android:layout_weight="1" />
 
             <TextView
                 android:id="@+id/textViewMessage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
+                android:padding="8dp"
                 android:text="@string/message_label"
-                android:textColor="@android:color/white"
-                android:textSize="20sp" />
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                android:textColor="?attr/colorOnSurface" />
 
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center_horizontal"
+            android:padding="16dp"
             android:orientation="vertical">
 
             <ImageButton
@@ -113,10 +106,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:layout_margin="10dp"
-                android:background="@android:drawable/ic_menu_rotate"
                 android:contentDescription="@string/calibrate_button_desc"
-                android:backgroundTint="@android:color/white" />
+                app:srcCompat="@android:drawable/ic_menu_rotate" />
 
             <ImageButton
                 android:id="@+id/imageButtonForward"
@@ -125,7 +116,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:contentDescription="@string/forward_button_desc"
-                android:background="@android:drawable/ic_media_ff" />
+                app:srcCompat="@android:drawable/ic_media_ff" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -139,14 +130,14 @@
                     android:layout_height="70dp"
                     android:layout_marginEnd="70dp"
                     android:contentDescription="@string/left_button_desc"
-                    android:background="@android:drawable/ic_media_rew" />
+                    app:srcCompat="@android:drawable/ic_media_rew" />
 
                 <ImageButton
                     android:id="@+id/imageButtonRight"
                     android:layout_width="70dp"
                     android:layout_height="70dp"
                     android:contentDescription="@string/right_button_desc"
-                    android:background="@android:drawable/ic_media_next" />
+                    app:srcCompat="@android:drawable/ic_media_next" />
             </LinearLayout>
 
             <ImageButton
@@ -156,7 +147,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:contentDescription="@string/backward_button_desc"
-                android:background="@android:drawable/ic_media_previous" />
+                app:srcCompat="@android:drawable/ic_media_previous" />
 
             <ImageButton
                 android:id="@+id/imageButtonMusic"
@@ -164,16 +155,15 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="20dp"
-                android:background="@android:drawable/ic_lock_silent_mode_off"
                 android:contentDescription="@string/music_button_desc"
-                app:tint="@android:color/white" />
+                app:srcCompat="@android:drawable/ic_lock_silent_mode_off" />
 
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/delta_label"
-                android:textColor="@android:color/white" />
+                android:textColor="?attr/colorOnSurface" />
 
             <SeekBar
                 android:id="@+id/seekBarDelta"
@@ -185,7 +175,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/speed_label"
-                android:textColor="@android:color/white" />
+                android:textColor="?attr/colorOnSurface" />
 
             <SeekBar
                 android:id="@+id/seekBarSpeed"
@@ -193,22 +183,11 @@
                 android:layout_height="wrap_content"
                 android:max="255" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchMode"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchMode"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/auto_mode_label"
-                    android:textColor="@android:color/white" />
-            </LinearLayout>
+                android:text="@string/auto_mode_label"/>
 
             <LinearLayout
                 android:id="@+id/layoutRecordMode"
@@ -220,13 +199,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/location_name_hint"
-                    android:textColor="@android:color/white"
                     android:inputType="text"
                     android:importantForAutofill="no" />
                 <Button
                     android:id="@+id/btnMarkLocation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="end"
                     android:text="@string/mark_location_button" />
             </LinearLayout>
 
@@ -239,8 +218,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/select_location_label"
-                    android:textColor="@android:color/white"/>
+                    android:text="@string/select_location_label"/>
                 <ListView
                     android:id="@+id/listViewLocations"
                     android:layout_width="match_parent"

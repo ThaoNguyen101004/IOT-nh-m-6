@@ -1,6 +1,5 @@
 package com.iotnhom6.myrobotapp.DI;
 
-import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
 
 import com.iotnhom6.myrobotapp.Main.MainContract;
@@ -8,34 +7,33 @@ import com.iotnhom6.myrobotapp.Main.MainPresenter;
 import com.iotnhom6.myrobotapp.Model.BluetoothModel;
 import com.iotnhom6.myrobotapp.Model.MapModel;
 
+import javax.inject.Singleton;
+
+import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
 import dagger.hilt.InstallIn;
 import dagger.hilt.android.qualifiers.ApplicationContext;
 import dagger.hilt.components.SingletonComponent;
 
-import javax.inject.Singleton;
-
 @Module
 @InstallIn(SingletonComponent.class)
-public class AppModule {
+public abstract class AppModule {
 
-    // SỬA LẠI: Provider cho Presenter không cần View
+    @Binds
+    @Singleton
+    public abstract MainContract.Presenter bindMainPresenter(MainPresenter presenter);
+
+    // SỬA LẠI: Đơn giản hóa provider cho BluetoothModel
     @Provides
     @Singleton
-    public MainContract.Presenter provideMainPresenter(BluetoothModel bluetoothModel, MapModel mapModel) {
-        return new MainPresenter(bluetoothModel, mapModel);
+    public static BluetoothModel provideBluetoothModel(@ApplicationContext Context context) {
+        return new BluetoothModel(context);
     }
 
     @Provides
     @Singleton
-    public BluetoothModel provideBluetoothModel(@ApplicationContext Context context) {
-        return new BluetoothModel(context, BluetoothAdapter.getDefaultAdapter());
-    }
-
-    @Provides
-    @Singleton
-    public MapModel provideMapModel(@ApplicationContext Context context) {
+    public static MapModel provideMapModel(@ApplicationContext Context context) {
         return new MapModel(context);
     }
 }

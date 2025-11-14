@@ -8,7 +8,7 @@ import com.iotnhom6.myrobotapp.Model.BluetoothModel;
 import com.iotnhom6.myrobotapp.Model.MapModel;
 import com.iotnhom6.myrobotapp.Model.RobotModel;
 
-import javax.inject.Inject;
+import javax.inject.Inject; // Đảm bảo đã import
 
 public class MainPresenter implements MainContract.Presenter {
     private MainContract.View view;
@@ -22,7 +22,7 @@ public class MainPresenter implements MainContract.Presenter {
     private boolean isShowSeekBarGroup = false;
     private boolean isSettingCompass = false;
 
-    // SỬA LỖI: Bỏ View khỏi constructor
+    // SỬA LỖI: Thêm @Inject vào constructor
     @Inject
     public MainPresenter(BluetoothModel bluetoothModel, MapModel mapModel) {
         this.bluetoothModel = bluetoothModel;
@@ -36,6 +36,11 @@ public class MainPresenter implements MainContract.Presenter {
 
     @Override
     public void connectToBluetooth(String address) {
+        // ... (code còn lại giữ nguyên)
+        if (!bluetoothModel.hasBluetoothSupport()) {
+            if(view != null) view.updateMessage("Thiết bị không hỗ trợ Bluetooth.");
+            return;
+        }
         bluetoothModel.connectToDevice(address,
                 new BluetoothModel.ConnectionCallBack() {
                     @Override
@@ -90,11 +95,13 @@ public class MainPresenter implements MainContract.Presenter {
 
     @Override
     public boolean isConnected() {
+        if (!bluetoothModel.hasBluetoothSupport()) return false;
         return bluetoothModel.isConnected();
     }
 
     @Override
     public void goToTarget(PointF target) {
+        if (view == null) return;
         if (autoState != 0) {
             view.updateMessage("Lỗi: Robot đang bận!");
             return;
@@ -124,13 +131,13 @@ public class MainPresenter implements MainContract.Presenter {
 
         if (coVatCan) {
             bluetoothModel.sendData("S");
-            view.updateMessage("Đã dừng! Gặp vật cản. Đang chờ...");
+            if(view != null) view.updateMessage("Đã dừng! Gặp vật cản. Đang chờ...");
             autoState = 2;
             return;
         }
 
         if (autoState == 2 && !coVatCan) {
-            view.updateMessage("Vật cản đã hết! Tiếp tục di chuyển...");
+            if(view != null) view.updateMessage("Vật cản đã hết! Tiếp tục di chuyển...");
             autoState = 1;
         }
 
@@ -138,7 +145,7 @@ public class MainPresenter implements MainContract.Presenter {
             float distance = (float) Math.hypot(autoTarget.x - currentPos.x, autoTarget.y - currentPos.y);
             if (distance < 15.0) {
                 bluetoothModel.sendData("S");
-                view.updateMessage("Đã đến mục tiêu!");
+                if(view != null) view.updateMessage("Đã đến mục tiêu!");
                 autoState = 0;
                 autoTarget = null;
                 return;
@@ -188,7 +195,7 @@ public class MainPresenter implements MainContract.Presenter {
         if (mapModel != null) {
             mapModel.resetMap();
             if (view != null) {
-                view.updateData(null); // Yêu cầu view vẽ lại trạng thái rỗng
+                view.updateData(null);
             }
         }
     }
